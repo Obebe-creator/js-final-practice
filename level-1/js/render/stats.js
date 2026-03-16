@@ -10,6 +10,11 @@
  * @param {Array} expenses - 지출 객체 배열
  */
 export function renderTotalAmount(expenses) {
-  const totalElement = document.getElementById('total-amount');
+  const totalElement = document.getElementById("total-amount");
   // TODO: 총 합계를 계산하고 표시하세요
+  const sum = expenses.reduce(function (sum, expense) {
+    return sum + expense.amount;
+  }, 0); // 초기값 0
+
+  totalElement.textContent = `${sum.toLocaleString()}원`; // 기존 "total-amount"자리에 대신 들어갈 내용
 }

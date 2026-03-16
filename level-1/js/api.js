@@ -1,4 +1,4 @@
-const BASE_URL = 'http://localhost:4000/expenses';
+const BASE_URL = "http://localhost:4000/expenses";
 
 /**
  * 모든 지출 목록을 가져옵니다.
@@ -9,6 +9,10 @@ const BASE_URL = 'http://localhost:4000/expenses';
  */
 export async function getExpenses() {
   // TODO: fetch를 사용하여 GET 요청을 보내고, 결과를 반환하세요
+  const res = await fetch(BASE_URL);
+  const expenses = await res.json();
+
+  return expenses;
 }
 
 /**
@@ -22,6 +26,18 @@ export async function getExpenses() {
  */
 export async function createExpense(expenseData) {
   // TODO: fetch를 사용하여 POST 요청을 보내고, 결과를 반환하세요
+  const res = await fetch(BASE_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(expenseData),
+  });
+
+  // 결과 반환
+  const result = await res.json();
+
+  return result;
 }
 
 /**
@@ -34,4 +50,11 @@ export async function createExpense(expenseData) {
  */
 export async function deleteExpense(id) {
   // TODO: fetch를 사용하여 DELETE 요청을 보내고, 결과를 반환하세요
+  const res = await fetch(`${BASE_URL}/${id}`, {
+    method: "DELETE",
+  });
+
+  const result = await res.json();
+
+  return result;
 }

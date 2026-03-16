@@ -12,6 +12,25 @@
  * @param {Array} expenses - 지출 객체 배열
  */
 export function renderExpenses(expenses) {
-  const tbody = document.getElementById('expense-list');
+  const tbody = document.getElementById("expense-list"); // 'expense-list' 불러오기
   // TODO: tbody에 지출 목록을 렌더링하세요
+
+  // 중복 방지 초기화
+  tbody.innerHTML = "";
+
+  // 배열 꺼내서 하나씩 집어넣기
+  expenses.forEach(function (expense) {
+    // 테이블 만들기 - 날짜, 카테고리, 설명, 금액, 삭제 버튼
+    const table = `
+    <tr>
+    <td>${expense.date}</td>
+    <td>${expense.category}</td>
+    <td>${expense.description}</td>
+    <td>${expense.amount.toLocaleString()}</td>
+    <td><button class="btn-delete" data-id="${expense.id}">삭제</button></td>
+    </tr>
+    `;
+
+    tbody.insertAdjacentHTML("beforeend", table);
+  });
 }
